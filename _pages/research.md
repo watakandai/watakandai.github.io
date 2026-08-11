@@ -4,7 +4,7 @@ permalink: /research/
 title: "Research interests"
 layout: single
 header:
-  overlay_image: ../images/overlay.jpg
+  overlay_image: overlay.png
   overlay_filter: 0.2 # same as adding an opacity of 0.5 to a black background
 ---
 

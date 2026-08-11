@@ -1,79 +1,110 @@
-# Minimal Mistakes Jekyll Theme
+# watakandai.github.io
 
-Minimal Mistakes is a flexible two-column Jekyll theme. Perfect for hosting your personal site, blog, or portfolio on GitHub or self-hosting on your own server. As the name implies --- styling is purposely minimalistic to be enhanced and customized by you :smile:.
+Personal site for Kandai Watanabe, built with [Jekyll](https://jekyllrb.com/)
+and the [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) theme.
 
-[![Minimal Mistakes live preview][2]][1]
+**Live at <https://watakandai.github.io>.** GitHub builds and publishes the site
+itself on every push to `master` (the classic "Pages" build — there is no
+Actions workflow). You do not need to build or commit anything under `_site/`.
 
-[1]: https://mmistakes.github.io/minimal-mistakes/
-[2]: https://cloud.githubusercontent.com/assets/1376749/14562643/d83b96c0-02eb-11e6-98d6-473fbfd3bff6.jpg (live preview)
+## Running the site locally
 
-The theme includes responsive layouts (`single`, `archive`, and `splash` pages) that look great on mobile and desktop browsers.
+You need a Ruby that GitHub Pages supports. Ruby 4.x is too new for the current
+Pages gem set, and macOS's built-in Ruby is too old, so install Ruby 3.4:
 
-![layout examples](https://cloud.githubusercontent.com/assets/1376749/14541626/dac474f4-0258-11e6-83f6-40e752028222.png)
+```bash
+brew install ruby@3.4
+```
 
-## [Installation and Setup](https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/) / [Preview the Theme](https://mmistakes.github.io/minimal-mistakes/)
+It is keg-only, meaning it will not replace your system Ruby. Put it first on
+`PATH` for this project only:
 
-### Notable Features
+```bash
+export PATH="/opt/homebrew/opt/ruby@3.4/bin:$PATH"
+```
 
-- Compatible with Jekyll 3.x and GitHub Pages
-- Several layout options (single, archive, splash pages)
-- SEO optimized with support for [Twitter Cards](https://dev.twitter.com/cards/overview) and [Open Graph](http://ogp.me/) data
-- Optional header images, sidebars, table of contents, galleries, related posts, breadcrumb links, and more.
-- Optional comments ([Disqus](https://disqus.com/), [Facebook](https://developers.facebook.com/docs/plugins/comments), Google+, and custom)
-- Optional analytics ([Google Analytics](https://www.google.com/analytics/) and custom)
+Then, from the repository root:
 
-#### Demo Pages
-
-| Name                                        | Description                                           |
-| ------------------------------------------- | ----------------------------------------------------- |
-| [Post with Header Image][header-image-post] | A post with a large header image. |
-| [HTML Tags and Formatting Post][html-tags-post] | A variety of common markup showing how the theme styles them. |
-| [Syntax Highlighting Post][syntax-post] | Post displaying highlighted code. |
-| [Post with a Gallery][gallery-post] | A post showing several images wrapped in `<figure>` elements. |
-| [Sample Collection Page][sample-collection] | Single page from a collection. |
-| [Categories Archive][categories-archive] | Posts grouped by category. |
-| [Tags Archive][tags-archive] | Posts grouped by tags. |
-
-For even more demo pages check the [posts archive][year-archive].
-
-[header-image-post]: https://mmistakes.github.io/minimal-mistakes/layout-header-image-text-readability/
-[gallery-post]: https://mmistakes.github.io/minimal-mistakes/post%20formats/post-gallery/
-[html-tags-post]: https://mmistakes.github.io/minimal-mistakes/markup/markup-html-tags-and-formatting/
-[syntax-post]: https://mmistakes.github.io/minimal-mistakes/markup-syntax-highlighting/
-[sample-collection]: https://mmistakes.github.io/minimal-mistakes/recipes/chocolate-chip-cookies/
-[categories-archive]: https://mmistakes.github.io/minimal-mistakes/categories/
-[tags-archive]: https://mmistakes.github.io/minimal-mistakes/tags/
-[year-archive]: https://mmistakes.github.io/minimal-mistakes/year-archive/
-
----
-
-### Credits
-
-#### Icons + Demo Images:
-
-- [The Noun Project](https://thenounproject.com) -- Garrett Knoll, Arthur Shlain, and [tracy tam](https://thenounproject.com/tracytam)
-- [Font Awesome](http://fortawesome.github.io/Font-Awesome/)
-- [Unsplash](https://unsplash.com/)
-
-#### Other:
-
-- [Jekyll](http://jekyllrb.com/)
-- [jQuery](http://jquery.com/)
-- [Susy](http://susy.oddbird.net/)
-- [Breakpoint](http://breakpoint-sass.com/)
-- [Magnific Popup](http://dimsemenov.com/plugins/magnific-popup/)
-- [FitVids.JS](http://fitvidsjs.com/)
-- Greedy Navigation - [lukejacksonn](http://codepen.io/lukejacksonn/pen/PwmwWV)
-- [jQuery Smooth Scroll](https://github.com/kswedberg/jquery-smooth-scroll)
-- [Stickyfill](https://github.com/wilddeer/stickyfill)
-
----
+```bash
+bundle install
+```
 
 ```bash
 bundle exec jekyll serve
 ```
 
----
+The site is served at <http://localhost:4000> and rebuilds as you edit. Stop it
+with `Ctrl-C`.
+
+> If Jekyll fails with `Invalid US-ASCII character`, your shell has no UTF-8
+> locale set. Run `export LANG=en_US.UTF-8` and try again.
+
+You can ignore the `DEPRECATION WARNING: Passing a string to call()` lines — they
+come from the theme's bundled Susy stylesheets and do not affect the output.
+
+## Editing content
+
+| What | Where |
+| --- | --- |
+| Standalone pages (About, Code, LooKey, …) | `_pages/` |
+| Blog posts | `_posts/` |
+| Research entries | `_research/` |
+| Top navigation | `_data/navigation.yml` |
+| Site-wide settings | `_config.yml` |
+| Images | `images/` |
+| Stylesheets | `assets/_scss/`, entry point `assets/css/main.scss` |
+
+Stylesheets are compiled by Jekyll itself — there is no separate CSS build step.
+
+## Updating dependencies
+
+Two dependency sets, updated separately.
+
+**Ruby gems.** The site is built by GitHub's Pages builder, which uses its own
+pinned set of gems. The `github-pages` gem in the `Gemfile` mirrors that set
+exactly, so keeping it current is how the site picks up Jekyll, Nokogiri and
+kramdown security fixes. Check <https://pages.github.com/versions/> for the
+version GitHub is running, bump the pin in the `Gemfile`, then:
+
+```bash
+bundle update
+```
+
+Commit the updated `Gemfile.lock`.
+
+**JavaScript.** `assets/js/main.min.js` is the single bundle the site serves. It
+is built from jQuery and a few plugins (installed from npm) plus the small
+scripts in `assets/js/`. To refresh them:
+
+```bash
+npm update && npm run build:js
+```
+
+Commit both `package-lock.json` and the rebuilt `assets/js/main.min.js` — the
+bundle is served directly, so a change to it only takes effect once committed.
+
+Stay on the jQuery 3.x line: jQuery 4 removes `.bind()` and `.delegate()`, which
+the bundled Smooth Scroll plugin still uses.
+
+Check both for known vulnerabilities with:
+
+```bash
+npm audit
+```
+
+## Credits
+
+Theme: [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes) by
+Michael Rose. Also uses [Susy](https://www.oddbird.net/susy/),
+[Breakpoint](http://breakpoint-sass.com/),
+[Font Awesome](https://fontawesome.com/),
+[Magnific Popup](https://dimsemenov.com/plugins/magnific-popup/),
+[FitVids.JS](http://fitvidsjs.com/),
+[jQuery Smooth Scroll](https://github.com/kswedberg/jquery-smooth-scroll),
+[Stickyfill](https://github.com/wilddeer/stickyfill), and Greedy Navigation by
+[lukejacksonn](https://codepen.io/lukejacksonn/pen/PwmwWV).
+
+## License
 
 The MIT License (MIT)
 
