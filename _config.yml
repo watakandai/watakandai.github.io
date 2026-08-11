@@ -11,7 +11,7 @@ title                    : "Kandai Watanabe"
 title_separator          : "-"
 name                     : "Kandai Watanabe"
 description              : "Robotics, Formal Method, LfD, Motion Learning"
-url                      : "//watakandai.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+url                      : "https://watakandai.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
 gh_repo                  :
 teaser                   : # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
@@ -103,23 +103,26 @@ exclude:
   - "*.sublime-workspace"
   - .asset-cache
   - .bundle
+  - .claude
   - .jekyll-assets-cache
   - .sass-cache
   - assets/js/plugins
   - assets/js/_main.js
-  - assets/js/vendor
   - Capfile
   - CHANGELOG
   - config
   - Gemfile
+  - Gemfile.lock
   - Gruntfile.js
   - gulpfile.js
   - LICENSE
   - log
   - node_modules
   - package.json
+  - package-lock.json
   - Rakefile
   - README
+  - README.md
   - tmp
 keep_files:
   - .git
