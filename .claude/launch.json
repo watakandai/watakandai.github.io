@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jekyll",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": [
+        "-c",
+        "export PATH=\"/opt/homebrew/opt/ruby@3.4/bin:$PATH\"; export LANG=\"${LANG:-en_US.UTF-8}\"; exec bundle exec jekyll serve --port 4000"
+      ],
+      "port": 4000
+    }
+  ]
+}
